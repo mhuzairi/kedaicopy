@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>kedaicopy — words served hot | copywriting & SEO by Kedai Arman</title>
+<meta name="description" content="Copywriting, web SEO and content that actually sounds like you. Order from the menu — no ✨ jargon, no fluff. Masak sendiri, served fresh by Kedai Arman." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M10 20 C9 34 14 40 24 40 C34 40 39 34 38 20 Z' fill='none' stroke='%232b2118' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M38 23 C44 22 45 30 38 31' fill='none' stroke='%232b2118' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M17 14 C15 11 18 9 17 6 M24 14 C22 11 25 9 24 6 M31 14 C29 11 32 9 31 6' fill='none' stroke='%23d9442a' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M7 44 L41 44' stroke='%232b2118' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Caveat:wght@400..700&family=Karla:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#faf4e6;
+    --paper-deep:#f3ead6;
+    --ink:#2b2118;
+    --ink-soft:#5c5044;
+    --green:#0e6b5c;
+    --green-deep:#0a4d43;
+    --tomato:#d9442a;
+    --mustard:#e8a33d;
+    --blue:#2f5d8a;
+    --line:rgba(43,33,24,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Karla',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+    /* subtle paper grain */
+    background-image:
+      radial-gradient(rgba(43,33,24,.035) 1px, transparent 1.4px),
+      radial-gradient(rgba(43,33,24,.025) 1px, transparent 1.2px);
+    background-size:23px 23px, 37px 37px;
+    background-position:0 0, 11px 17px;
+  }
+  ::selection{background:var(--mustard);color:var(--ink)}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif}
+  .hand{font-family:'Caveat',cursive}
+  a{color:inherit}
+  img,svg{max-width:100%}
+  section{position:relative}
+
+  /* ---------- open/closed marquee strip ---------- */
+  .strip{
+    background:var(--green);
+    color:var(--paper);
+    overflow:hidden;
+    white-space:nowrap;
+    font-size:.8rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    border-bottom:2px solid var(--ink);
+  }
+  .strip__inner{display:inline-block;padding:.45rem 0;animation:marquee 28s linear infinite}
+  .strip__inner span{margin:0 1.6rem}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:2px solid var(--ink);
+  }
+  .nav{
+    max-width:1100px;margin:0 auto;padding:.7rem 1.2rem;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  }
+  .brand{display:flex;align-items:center;gap:.55rem;text-decoration:none}
+  .brand svg{width:34px;height:34px}
+  .brand b{font-family:'Fraunces',serif;font-weight:900;font-size:1.25rem;letter-spacing:-.02em}
+  .brand b i{font-style:normal;color:var(--tomato)}
+  .nav ul{display:flex;gap:.2rem;list-style:none;flex-wrap:wrap}
+  .nav ul a{
+    text-decoration:none;font-weight:700;font-size:.85rem;
+    padding:.45rem .8rem;border-radius:999px;border:2px solid transparent;
+    transition:.18s;
+  }
+  .nav ul a:hover{border-color:var(--ink);background:var(--paper-deep)}
+  .nav .order-btn{
+    background:var(--tomato);color:var(--paper);border:2px solid var(--ink);
+    box-shadow:3px 3px 0 var(--ink);white-space:nowrap;
+  }
+  .nav .order-btn:hover{background:var(--green);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+  @media(max-width:720px){.nav ul li:not(.keep){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{max-width:1100px;margin:0 auto;padding:4.2rem 1.2rem 3.4rem;text-align:center}
+  .hero .est{
+    display:inline-flex;align-items:center;gap:.7rem;
+    font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .hero .est::before,.hero .est::after{content:"";width:46px;height:2px;background:var(--ink);opacity:.4}
+  .hero h1{
+    font-size:clamp(2.9rem,8.5vw,6rem);
+    font-weight:900;line-height:.98;letter-spacing:-.03em;
+    margin:.9rem 0 .4rem;
+  }
+  .hero h1 .kedai{color:var(--green)}
+  .hero h1 .copy{
+    color:var(--tomato);
+    font-style:italic;
+    position:relative;display:inline-block;
+  }
+  .hero h1 .copy svg{
+    position:absolute;left:-4%;bottom:-14px;width:108%;height:auto;
+  }
+  .hero .tag{
+    font-size:clamp(1.05rem,2.4vw,1.4rem);
+    color:var(--ink-soft);max-width:34em;margin:1.2rem auto 0;
+  }
+  .hero .tag b{color:var(--ink)}
+  .hero .hand-note{
+    font-size:clamp(1.3rem,3vw,1.7rem);color:var(--green-deep);
+    display:inline-block;transform:rotate(-2deg);margin-top:1.1rem;
+  }
+  .hero-doodles{position:relative;max-width:1100px;margin:0 auto}
+  .doodle{position:absolute;opacity:.9}
+  .doodle--cup{left:3%;top:90px;width:92px;transform:rotate(-8deg)}
+  .doodle--chili{right:5%;top:100px;width:74px;transform:rotate(14deg)}
+  .doodle--star{right:15%;top:320px;width:40px}
+  .doodle--star2{left:13%;top:330px;width:30px;transform:rotate(20deg)}
+  @media(max-width:860px){.doodle--cup,.doodle--chili{display:none}}
+  .hero-cta{margin-top:2rem;display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:800;font-size:1rem;
+    padding:.85rem 1.6rem;border:2px solid var(--ink);border-radius:999px;
+    box-shadow:4px 4px 0 var(--ink);transition:.18s;background:var(--paper);
+  }
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .btn--primary{background:var(--mustard)}
+  .btn--ghost{background:transparent}
+
+  /* chop stamp */
+  .stamp{
+    position:absolute;right:6%;top:230px;width:130px;height:130px;
+    transform:rotate(12deg);opacity:0;transition:opacity .5s .6s, transform .5s .6s;
+  }
+  .stamp.stamped{opacity:.92;transform:rotate(-9deg) scale(1)}
+  @media(max-width:1020px){.stamp{display:none}}
+
+  /* ---------- section shells ---------- */
+  .wrap{max-width:1100px;margin:0 auto;padding:0 1.2rem}
+  .sect{padding:4.2rem 0}
+  .sect-head{text-align:center;margin-bottom:2.6rem}
+  .sect-head .course{
+    display:inline-block;font-family:'Caveat',cursive;font-size:1.35rem;
+    color:var(--tomato);transform:rotate(-1.5deg);
+  }
+  .sect-head h2{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:900;letter-spacing:-.02em}
+  .sect-head p{color:var(--ink-soft);max-width:38em;margin:.6rem auto 0}
+  .rule{display:flex;align-items:center;gap:1rem;justify-content:center;margin-top:1.1rem}
+  .rule::before,.rule::after{content:"";flex:0 0 90px;height:2px;background:var(--ink);opacity:.3}
+  .rule svg{width:26px;height:26px;flex:none}
+
+  /* ---------- menu ---------- */
+  .menu-board{
+    background:var(--paper-deep);
+    border:2px solid var(--ink);
+    border-radius:18px;
+    box-shadow:6px 6px 0 var(--ink);
+    padding:2.4rem clamp(1.1rem,4vw,3rem) 2.8rem;
+    position:relative;
+  }
+  .menu-board::before{ /* tile edge, kopitiam style */
+    content:"";position:absolute;inset:10px;border:1px dashed var(--line);border-radius:12px;pointer-events:none;
+  }
+  .menu-col{display:grid;grid-template-columns:1fr 1fr;gap:0 3.2rem}
+  @media(max-width:860px){.menu-col{grid-template-columns:1fr}}
+  .course-block{padding:1.4rem 0}
+  .course-block h3{
+    display:flex;align-items:center;gap:.6rem;
+    font-size:1.35rem;font-weight:800;color:var(--green-deep);
+    margin-bottom:.35rem;
+  }
+  .course-block h3 svg{width:30px;height:30px;flex:none}
+  .course-block .course-sub{
+    font-family:'Caveat',cursive;font-size:1.15rem;color:var(--ink-soft);margin-bottom:1.1rem;
+  }
+  .dish{padding:.85rem 0;border-bottom:1px dotted var(--line)}
+  .dish:last-child{border-bottom:none}
+  .dish-line{display:flex;align-items:baseline;gap:.5rem}
+  .dish-line h4{font-family:'Fraunces',serif;font-size:1.06rem;font-weight:700}
+  .dish-line .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+  .dish-line .price{font-weight:800;white-space:nowrap;color:var(--ink)}
+  .dish p{font-size:.9rem;color:var(--ink-soft);margin-top:.25rem;max-width:40em}
+  .chip{
+    display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:.14rem .5rem;border-radius:999px;border:1.5px solid var(--ink);
+    transform:translateY(-2px);margin-left:.35rem;
+  }
+  .chip--hot{background:var(--tomato);color:var(--paper)}
+  .chip--fav{background:var(--mustard)}
+  .chip--new{background:var(--green);color:var(--paper)}
+  .spice{display:inline-flex;gap:2px;transform:translateY(2px);margin-left:.3rem}
+  .spice svg{width:13px;height:13px}
+  .menu-note{
+    margin-top:1.8rem;text-align:center;font-family:'Caveat',cursive;
+    font-size:1.25rem;color:var(--ink-soft);
+  }
+  .menu-note b{color:var(--tomato)}
+
+  /* ---------- set meals ---------- */
+  .sets{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:1rem}
+  @media(max-width:900px){.sets{grid-template-columns:1fr}}
+  .set-card{
+    background:var(--paper);
+    border:2px solid var(--ink);border-radius:16px;
+    padding:1.8rem 1.5rem;position:relative;
+    box-shadow:5px 5px 0 var(--ink);
+    transition:.18s;display:flex;flex-direction:column;
+  }
+  .set-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+  .set-card .badge{
+    position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-2deg);
+    background:var(--green);color:var(--paper);
+    font-family:'Caveat',cursive;font-size:1.05rem;font-weight:700;
+    padding:.15rem .9rem;border:2px solid var(--ink);border-radius:999px;white-space:nowrap;
+  }
+  .set-card--star{background:#fdf0dc}
+  .set-card--star .badge{background:var(--tomato)}
+  .set-card h3{font-size:1.35rem;font-weight:800;margin-bottom:.15rem}
+  .set-card .for{font-family:'Caveat',cursive;font-size:1.1rem;color:var(--ink-soft);margin-bottom:.9rem}
+  .set-card ul{list-style:none;margin:.2rem 0 1.2rem;flex:1}
+  .set-card li{
+    padding:.34rem 0 .34rem 1.7rem;position:relative;font-size:.92rem;
+  }
+  .set-card li svg{position:absolute;left:0;top:.48rem;width:16px;height:16px}
+  .set-card .price-row{display:flex;align-items:baseline;gap:.5rem;margin-bottom:1rem}
+  .set-card .price-big{font-family:'Fraunces',serif;font-weight:900;font-size:1.7rem}
+  .set-card .price-note{font-size:.8rem;color:var(--ink-soft)}
+  .set-card .btn{text-align:center;font-size:.92rem;padding:.7rem 1rem}
+
+  /* ---------- cook / about ---------- */
+  .cook{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
+  @media(max-width:860px){.cook{grid-template-columns:1fr;gap:2rem}}
+  .cook-art{position:relative;text-align:center}
+  .cook-art svg{width:min(340px,80%)}
+  .cook-art .hand-caption{
+    font-family:'Caveat',cursive;font-size:1.3rem;color:var(--ink-soft);
+    display:block;transform:rotate(-2deg);margin-top:.4rem;
+  }
+  .cook-copy h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;margin-bottom:1rem;letter-spacing:-.02em}
+  .cook-copy p{margin-bottom:1rem;color:var(--ink-soft)}
+  .cook-copy p b{color:var(--ink)}
+  .cook-copy .signoff{font-family:'Caveat',cursive;font-size:1.6rem;color:var(--green-deep);transform:rotate(-1deg);display:inline-block}
+  .beliefs{margin-top:1.4rem;display:grid;gap:.6rem}
+  .belief{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem}
+  .belief svg{width:20px;height:20px;flex:none;margin-top:.2rem}
+
+  /* ---------- how to order ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;counter-reset:step}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{
+    background:var(--paper);border:2px solid var(--ink);border-radius:14px;
+    padding:1.5rem 1.2rem;position:relative;box-shadow:4px 4px 0 var(--ink);
+  }
+  .step .num{
+    font-family:'Fraunces',serif;font-weight:900;font-size:2.4rem;color:var(--mustard);
+    -webkit-text-stroke:1.5px var(--ink);line-height:1;
+  }
+  .step h3{font-size:1.08rem;font-weight:800;margin:.5rem 0 .3rem}
+  .step p{font-size:.88rem;color:var(--ink-soft)}
+  .step .hand{color:var(--tomato);font-size:1.05rem;display:block;margin-top:.5rem;transform:rotate(-1deg)}
+
+  /* ---------- reviews ---------- */
+  .receipts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  @media(max-width:900px){.receipts{grid-template-columns:1fr}}
+  .receipt{
+    background:#fffdf7;border:1.5px solid var(--line);
+    padding:1.6rem 1.4rem 2.2rem;font-size:.92rem;
+    box-shadow:0 8px 20px rgba(43,33,24,.09);
+    position:relative;
+    /* jagged receipt bottom */
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px));
+  }
+  .receipt:nth-child(1){rotate:-1.2deg}
+  .receipt:nth-child(2){rotate:.8deg}
+  .receipt:nth-child(3){rotate:-.6deg}
+  .receipt .r-head{
+    text-align:center;border-bottom:1px dashed var(--line);padding-bottom:.7rem;margin-bottom:.9rem;
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .receipt blockquote{font-family:'Fraunces',serif;font-size:1.02rem;font-style:italic;line-height:1.55}
+  .receipt .r-who{margin-top:1rem;font-weight:700;font-size:.85rem}
+  .receipt .r-what{font-size:.78rem;color:var(--ink-soft)}
+  .receipt .r-stars{margin-top:.8rem;display:flex;gap:3px}
+  .receipt .r-stars svg{width:15px;height:15px}
+
+  /* ---------- order / contact ---------- */
+  .order-wrap{
+    background:var(--green);
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+    color:var(--paper);
+  }
+  .order-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:4.2rem 0}
+  @media(max-width:860px){.order-grid{grid-template-columns:1fr;gap:2rem}}
+  .order-grid h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:900;letter-spacing:-.02em;line-height:1.05}
+  .order-grid h2 .hand{color:var(--mustard);font-size:.72em}
+  .order-grid p{margin-top:1rem;opacity:.92;max-width:32em}
+  .order-card{
+    background:var(--paper);color:var(--ink);
+    border:2px solid var(--ink);border-radius:16px;
+    box-shadow:6px 6px 0 var(--ink);
+    padding:2rem 1.7rem;
+  }
+  .order-card h3{font-size:1.25rem;font-weight:800;margin-bottom:.3rem}
+  .order-card .hand{color:var(--tomato);font-size:1.15rem}
+  .order-card .ways{margin-top:1.2rem;display:grid;gap:.8rem}
+  .way{
+    display:flex;align-items:center;gap:.9rem;text-decoration:none;
+    border:2px solid var(--ink);border-radius:12px;padding:.85rem 1rem;
+    font-weight:700;background:var(--paper);transition:.18s;
+  }
+  .way:hover{background:var(--paper-deep);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  .way svg{width:26px;height:26px;flex:none}
+  .way small{display:block;font-weight:400;font-size:.78rem;color:var(--ink-soft)}
+  .order-card .fineprint{margin-top:1.1rem;font-size:.78rem;color:var(--ink-soft)}
+
+  /* ---------- footer ---------- */
+  footer{padding:2.6rem 0 3rem;text-align:center;font-size:.85rem;color:var(--ink-soft)}
+  footer .foot-brand{font-family:'Fraunces',serif;font-weight:900;font-size:1.15rem;color:var(--ink)}
+  footer .foot-brand i{font-style:normal;color:var(--tomato)}
+  footer .reg{margin-top:.4rem;font-size:.78rem;letter-spacing:.05em}
+  footer .foot-hand{font-family:'Caveat',cursive;font-size:1.2rem;color:var(--green-deep);margin-top:.9rem;display:block;transform:rotate(-1deg)}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .strip__inner{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- open strip -->
+<div class="strip" aria-hidden="true">
+  <div class="strip__inner">
+    <span>● Kedai buka — now serving</span><span>fresh copy, made to order</span><span>● no reheated templates</span><span>seo yang masak sampai page one</span><span>● words served hot</span><span>tulis sendiri, bukan copy-paste</span>
+    <span>● Kedai buka — now serving</span><span>fresh copy, made to order</span><span>● no reheated templates</span><span>seo yang masak sampai page one</span><span>● words served hot</span><span>tulis sendiri, bukan copy-paste</span>
+  </div>
+</div>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top">
+      <!-- little kopi cup mark -->
+      <svg viewBox="0 0 48 48" fill="none" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round">
+        <path d="M10 20 C9 34 14 40 24 40 C34 40 39 34 38 20 Z"/>
+        <path d="M38 23 C44 22 45 30 38 31" />
+        <path d="M17 14 C15 11 18 9 17 6 M24 14 C22 11 25 9 24 6 M31 14 C29 11 32 9 31 6" stroke="#d9442a"/>
+        <path d="M7 44 L41 44" />
+      </svg>
+      <b>kedai<i>copy</i>.com</b>
+    </a>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#sets">Set Meals</a></li>
+      <li><a href="#cook">The Cook</a></li>
+      <li><a href="#how">How to Order</a></li>
+      <li class="keep"><a class="order-btn" href="#order">Tempah / Order</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-doodles" aria-hidden="true">
+      <svg class="doodle doodle--cup" viewBox="0 0 90 100" fill="none" stroke="#0e6b5c" stroke-width="3" stroke-linecap="round">
+        <path d="M18 42 C16 70 24 84 45 84 C66 84 74 70 72 42 Z"/>
+        <path d="M72 48 C84 46 86 62 72 64"/>
+        <path d="M30 30 C27 24 32 20 29 13 M45 30 C42 24 47 20 44 13 M60 30 C57 24 62 20 59 13" stroke="#d9442a"/>
+        <path d="M12 92 L78 92"/>
+        <path d="M26 58 C34 64 56 64 64 58" stroke-dasharray="1 6"/>
+      </svg>
+      <svg class="doodle doodle--chili" viewBox="0 0 70 90" fill="none" stroke="#d9442a" stroke-width="3" stroke-linecap="round">
+        <path d="M20 26 C10 48 18 74 42 80 C60 84 64 70 54 62 C40 52 32 40 30 26"/>
+        <path d="M25 24 C24 14 32 10 40 12" stroke="#0e6b5c"/>
+        <path d="M40 12 C38 6 42 4 44 3" stroke="#0e6b5c"/>
+      </svg>
+      <svg class="doodle doodle--star" viewBox="0 0 40 40" fill="none" stroke="#e8a33d" stroke-width="3" stroke-linecap="round">
+        <path d="M20 4 L23 16 L36 20 L23 24 L20 36 L17 24 L4 20 L17 16 Z"/>
+      </svg>
+      <svg class="doodle doodle--star2" viewBox="0 0 40 40" fill="none" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round">
+        <path d="M20 4 L23 16 L36 20 L23 24 L20 36 L17 24 L4 20 L17 16 Z"/>
+      </svg>
+      <!-- chop stamp -->
+      <svg class="stamp" id="stamp" viewBox="0 0 130 130" aria-hidden="true">
+        <circle cx="65" cy="65" r="58" fill="none" stroke="#d9442a" stroke-width="4"/>
+        <circle cx="65" cy="65" r="46" fill="none" stroke="#d9442a" stroke-width="1.5"/>
+        <path id="stampArc" d="M65 18 a47 47 0 1 1 -0.01 0" fill="none"/>
+        <text fill="#d9442a" font-family="Karla,sans-serif" font-weight="800" font-size="13" letter-spacing="2.5">
+          <textPath href="#stampArc" startOffset="4%">SEDAP · GUARANTEED · SEDAP · GUARANTEED ·</textPath>
+        </text>
+        <text x="65" y="60" text-anchor="middle" fill="#d9442a" font-family="Fraunces,serif" font-weight="900" font-size="17">100%</text>
+        <text x="65" y="80" text-anchor="middle" fill="#d9442a" font-family="Fraunces,serif" font-weight="900" font-size="14">HAND-MADE</text>
+      </svg>
+    </div>
+
+    <p class="est">Est. with one laptop &amp; too much kopi</p>
+    <h1>
+      <span class="kedai">kedai</span><span class="copy">copy
+        <svg viewBox="0 0 300 24" fill="none" aria-hidden="true">
+          <path d="M4 16 C60 6 150 20 296 10" stroke="#e8a33d" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </h1>
+    <p class="tag">A one-man <b>copywriting &amp; web SEO kedai</b>. You point at the menu, I go to the back and cook — words that sell, pages that Google actually finds, and not a single sentence that sounds like a robot wrote it.</p>
+    <span class="hand hand-note">— tulis fresh setiap hari, macam roti canai ✱</span>
+    <div class="hero-cta">
+      <a class="btn btn--primary" href="#menu">See the menu</a>
+      <a class="btn btn--ghost" href="#order">Tapau a quote</a>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="sect" id="menu">
+    <div class="wrap">
+      <div class="sect-head reveal">
+        <span class="course">— menu utama —</span>
+        <h2>Today's Menu</h2>
+        <p>Everything below is cooked to order. Prices are honest starting points — final quote depends on how big your appetite (and word count) is.</p>
+        <div class="rule" aria-hidden="true">
+          <svg viewBox="0 0 26 26" fill="none" stroke="#2b2118" stroke-width="2" stroke-linecap="round">
+            <path d="M8 3 v8 M5 3 v5 M11 3 v5 M8 11 v12"/>
+            <path d="M18 3 c-3 0 -3 8 0 8 v12"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="menu-board reveal">
+        <div class="menu-col">
+
+          <!-- copywriting column -->
+          <div class="course-block">
+            <h3>
+              <svg viewBox="0 0 30 30" fill="none" stroke="#0a4d43" stroke-width="2.2" stroke-linecap="round">
+                <path d="M6 24 L9 15 L21 3 L27 9 L15 21 Z"/><path d="M9 15 L15 21"/><path d="M4 27 L7 26"/>
+              </svg>
+              Sajian Copywriting <span class="hand" style="font-size:1rem;color:var(--tomato)">(the mains)</span>
+            </h3>
+            <p class="course-sub">Words that make people click, trust, and buy.</p>
+
+            <div class="dish">
+              <div class="dish-line">
+                <h4>Website Copy, Full Set</h4><span class="chip chip--fav">house fav</span>
+                <span class="dots"></span><span class="price">from RM950</span>
+              </div>
+              <p>Home, about, services &amp; contact — up to 5 pages of copy that sounds like you on your best day. Served with headline options and a light SEO seasoning.</p>
+            </div>
+
+            <div class="dish">
+              <div class="dish-line">
+                <h4>Sales Page / Landing Page</h4>
+                <span class="spice" aria-label="spicy — high converting">
+                  <svg viewBox="0 0 20 20" fill="#d9442a"><path d="M8 5 C5 10 6 15 11 16 C15 17 16 13 13 11 C10 9 9 7 9 5 Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#d9442a"><path d="M8 5 C5 10 6 15 11 16 C15 17 16 13 13 11 C10 9 9 7 9 5 Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#d9442a"><path d="M8 5 C5 10 6 15 11 16 C15 17 16 13 13 11 C10 9 9 7 9 5 Z"/></svg>
+                </span>
+                <span class="dots"></span><span class="price">from RM750</span>
+              </div>
+              <p>One page, one job: convert. Hook, story, offer, objections handled, CTA that doesn't beg. Extra pedas by request.</p>
+            </div>
+
+            <div class="dish">
+              <div class="dish-line">
+                <h4>Brand Voice &amp; Tagline Kit</h4>
+                <span class="dots"></span><span class="price">from RM600</span>
+              </div>
+              <p>Tagline options, elevator pitch, tone-of-voice cheatsheet — so everything you write after this still tastes like the same kitchen.</p>
+            </div>
+
+            <div class="dish">
+              <div class="dish-line">
+                <h4>Product Descriptions</h4>
+                <span class="dots"></span><span class="price">RM45<span style="font-weight:400;font-size:.8em">/item</span></span>
+              </div>
+              <p>For shops tired of "high quality, best price" — each one written to make the thing sound as good as it actually is. Bulk orders dapat discount.</p>
+            </div>
+
+            <div class="dish">
+              <div class="dish-line">
+                <h4>Copy Polish (Editing)</h4><span class="chip chip--new">quick bite</span>
+                <span class="dots"></span><span class="price">from RM250</span>
+              </div>
+              <p>You cooked it, I taste and fix the seasoning. Tightening, restructuring, killing jargon. Brutal but kind.</p>
+            </div>
+          </div>
+
+          <!-- seo column -->
+          <div class="course-block">
+            <h3>
+              <svg viewBox="0 0 30 30" fill="none" stroke="#0a4d43" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="13" cy="13" r="8"/><path d="M19 19 L27 27"/><path d="M9 13 C9 10 11 9 13 9"/>
+              </svg>
+              Sajian Web SEO <span class="hand" style="font-size:1rem;color:var(--tomato)">(slow-cooked)</span>
+            </h3>
+            <p class="course-sub">Low heat, long simmer. Google rewards patience.</p>
+
+            <div class="dish">
+              <div class="dish-line">
+                <h4>SEO Audit &amp; Roadmap</h4><span class="chip chip--fav">start here</span>
+                <span class="dots"></span><span class="price">from RM550</span>
+              </div>
+              <p>I open the hood of your site and tell you — in plain language, not agency-speak — what's broken, what's fine, and what to fix first. With a prioritised to-do list.</p>
+            </div>
+
+            <div class="dish">
+              <div class="dish-line">
+                <h4>On-Page SEO Fix-Up</h4>
+                <span class="dots"></span><span class="price">from RM700</span>
+              </div>
+              <p>Titles, metas, headings, internal links, image alt text, page structure — the unglamorous kitchen prep that makes everything else work.</p>
+            </div>
+
+            <div class="dish">
+              <div class="dish-line">
+                <h4>Keyword &amp; Content Plan</h4>
+                <span class="dots"></span><span class="price">from RM500</span>
+              </div>
+              <p>Real search terms your customers actually type (including the Manglish ones), mapped into a 3-month content plan you can actually follow.</p>
+            </div>
+
+            <div class="dish">
+              <div class="dish-line">
+                <h4>SEO Blog Articles</h4>
+                <span class="dots"></span><span class="price">RM280<span style="font-weight:400;font-size:.8em">/article</span></span>
+              </div>
+              <p>Researched, structured for search, written for humans. No keyword-stuffed porridge. 1,000–1,500 words each.</p>
+            </div>
+
+            <div class="dish">
+              <div class="dish-line">
+                <h4>Google Business Profile Setup</h4><span class="chip chip--new">local</span>
+                <span class="dots"></span><span class="price">from RM350</span>
+              </div>
+              <p>For kedai-kedai with a real front door — get found on Maps by the people driving past you every day.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- sides row -->
+        <div class="course-block" style="border-top:1px dashed var(--line);margin-top:.5rem">
+          <h3>
+            <svg viewBox="0 0 30 30" fill="none" stroke="#0a4d43" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 18 C4 24 10 27 15 27 C20 27 26 24 26 18 Z"/><path d="M2 18 L28 18"/><path d="M10 13 C10 10 13 10 13 7 M17 13 C17 10 20 10 20 7"/>
+            </svg>
+            Sampingan <span class="hand" style="font-size:1rem;color:var(--tomato)">(sides &amp; add-ons)</span>
+          </h3>
+          <div class="menu-col" style="gap:0 3.2rem">
+            <div class="dish">
+              <div class="dish-line"><h4>Email Sequence (5 emails)</h4><span class="dots"></span><span class="price">from RM650</span></div>
+              <p>Welcome, nurture or launch — emails people open on purpose.</p>
+            </div>
+            <div class="dish">
+              <div class="dish-line"><h4>Social Media Captions (×12)</h4><span class="dots"></span><span class="price">from RM380</span></div>
+              <p>A month of captions in your voice, not stock motivational sauce.</p>
+            </div>
+            <div class="dish">
+              <div class="dish-line"><h4>Company Profile Write-Up</h4><span class="dots"></span><span class="price">from RM480</span></div>
+              <p>For tenders, pitches &amp; PDFs that don't put people to sleep.</p>
+            </div>
+            <div class="dish">
+              <div class="dish-line"><h4>Copy Consultation (1 hour)</h4><span class="dots"></span><span class="price">RM180</span></div>
+              <p>Bring your draft, your ideas, or your confusion. Kopi on me — virtually lah.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-note">✱ Semua harga starting price. Tak jumpa what you need? <b>Off-menu orders welcome</b> — just ask the kitchen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SET MEALS ============ -->
+  <section class="sect" id="sets" style="background:var(--paper-deep);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)">
+    <div class="wrap">
+      <div class="sect-head reveal">
+        <span class="course">— combo lagi jimat —</span>
+        <h2>Set Meals</h2>
+        <p>Copy and SEO taste better together. These sets bundle the dishes most people order anyway — at kawan-kawan pricing.</p>
+      </div>
+
+      <div class="sets">
+        <div class="set-card reveal">
+          <span class="badge">Set A · pembuka selera</span>
+          <h3>The Starter Set</h3>
+          <p class="for">for new businesses yang baru nak buka kedai online</p>
+          <ul>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>3-page website copy</li>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>Tagline + elevator pitch</li>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>Basic on-page SEO</li>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>Google Business Profile setup</li>
+          </ul>
+          <div class="price-row"><span class="price-big">RM1,650</span><span class="price-note">worth ~RM2,150 à la carte</span></div>
+          <a class="btn" href="#order">Order Set A</a>
+        </div>
+
+        <div class="set-card set-card--star reveal">
+          <span class="badge">Set B · paling laku ★</span>
+          <h3>The Full Makan</h3>
+          <p class="for">for businesses serious about being found &amp; chosen</p>
+          <ul>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>5-page website copy, full set</li>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>SEO audit + on-page fix-up</li>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>Keyword &amp; 3-month content plan</li>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>2 SEO articles to start the pot</li>
+          </ul>
+          <div class="price-row"><span class="price-big">RM3,200</span><span class="price-note">worth ~RM4,060 à la carte</span></div>
+          <a class="btn btn--primary" href="#order">Order Set B</a>
+        </div>
+
+        <div class="set-card reveal">
+          <span class="badge">Set C · langganan bulanan</span>
+          <h3>The Regular's Tab</h3>
+          <p class="for">for those who want the kitchen on standby, monthly</p>
+          <ul>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>2 SEO articles every month</li>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>12 social captions</li>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>Monthly SEO check &amp; tune-up</li>
+            <li><svg viewBox="0 0 18 18" fill="none" stroke="#0e6b5c" stroke-width="2.4" stroke-linecap="round"><path d="M3 9 L7 14 L15 4"/></svg>WhatsApp priority lane</li>
+          </ul>
+          <div class="price-row"><span class="price-big">RM1,100<span style="font-size:.55em">/mo</span></span><span class="price-note">no lock-in, cancel bila-bila</span></div>
+          <a class="btn" href="#order">Open a tab</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE COOK ============ -->
+  <section class="sect" id="cook">
+    <div class="wrap cook">
+      <div class="cook-art reveal" aria-hidden="true">
+        <!-- hand-drawn cook at work -->
+        <svg viewBox="0 0 340 320" fill="none" stroke="#2b2118" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <!-- table -->
+          <path d="M20 260 L320 260" stroke-width="4"/>
+          <path d="M45 260 L40 300 M295 260 L300 300"/>
+          <!-- laptop -->
+          <path d="M96 258 L120 196 L232 196 L250 258 Z" fill="#f3ead6"/>
+          <path d="M120 196 L232 196 L246 252 L102 252 Z"/>
+          <path d="M130 210 L215 210 M133 222 L222 222 M136 234 L212 234" stroke="#0e6b5c" stroke-width="2.4"/>
+          <!-- kopi cup -->
+          <path d="M275 226 C273 248 279 258 292 258 C305 258 311 248 309 226 Z" fill="#faf4e6"/>
+          <path d="M309 232 C318 230 319 244 308 246"/>
+          <path d="M284 216 C282 210 287 207 285 200 M296 216 C294 210 299 207 297 200" stroke="#d9442a"/>
+          <!-- head -->
+          <circle cx="170" cy="118" r="38" fill="#faf4e6"/>
+          <!-- songkok-ish cap -->
+          <path d="M136 104 C140 76 200 76 204 104 L204 96 C198 70 142 70 136 96 Z" fill="#0e6b5c" stroke="#2b2118"/>
+          <path d="M136 104 C150 96 190 96 204 104"/>
+          <!-- face -->
+          <path d="M156 118 C158 115 163 115 165 118 M176 118 C178 115 183 115 185 118"/>
+          <path d="M162 136 C167 141 175 141 180 136"/>
+          <path d="M170 122 L170 128 M167 130 C168 131 172 131 173 130"/>
+          <!-- body / apron -->
+          <path d="M140 156 C120 170 112 200 110 240 L230 240 C228 200 220 170 200 156 C190 164 150 164 140 156 Z" fill="#e8a33d"/>
+          <path d="M150 170 L190 170 M146 186 L194 186" stroke-dasharray="2 6"/>
+          <!-- arms typing -->
+          <path d="M118 200 C120 220 138 236 152 240 M222 200 C220 220 202 236 188 240"/>
+          <!-- pencil behind ear -->
+          <path d="M204 106 L226 92" stroke="#d9442a" stroke-width="4"/>
+          <path d="M226 92 L232 88 L228 96 Z" fill="#d9442a" stroke="none"/>
+          <!-- thought bubble: words as food -->
+          <circle cx="258" cy="70" r="4" fill="#2b2118" stroke="none"/>
+          <circle cx="272" cy="52" r="5" fill="#2b2118" stroke="none"/>
+          <path d="M282 10 C262 12 256 40 284 42 C312 44 316 16 296 12 C292 11 286 10 282 10 Z" fill="#faf4e6"/>
+          <text x="298" y="32" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#d9442a" stroke="none">A+ words</text>
+          <!-- steam from laptop (cooking!) -->
+          <path d="M160 186 C158 180 162 177 160 171 M180 186 C178 180 182 177 180 171" stroke="#0e6b5c" stroke-width="2.2"/>
+        </svg>
+        <span class="hand-caption">the kitchen, most nights around 11pm</span>
+      </div>
+
+      <div class="cook-copy reveal">
+        <span class="course hand" style="color:var(--tomato);font-size:1.35rem">— dari dapur —</span>
+        <h2>Meet the cook.</h2>
+        <p>Hi, I'm <b>Arman</b> — the owner, chef, cashier and dishwasher of this kedai. "Kedai Arman" is literally my registered trade name, so I figured: why pretend to be a 40-person agency when I can just be honest about it?</p>
+        <p>I started writing copy the way most people start cooking — for family and friends who needed help. A cousin's catering business. A friend's tuition centre that nobody could find on Google. Word got around, macam biasa, and the kedai grew from there.</p>
+        <p>Because it's just me, <b>the person you WhatsApp is the person who writes your words.</b> No account managers, no "let me check with the team", no copy that's been microwaved from a template. You get one cook who knows your order by heart.</p>
+        <div class="beliefs">
+          <div class="belief">
+            <svg viewBox="0 0 20 20" fill="none" stroke="#d9442a" stroke-width="2.2" stroke-linecap="round"><path d="M8 4 C5 9 6 14 11 15 C15 16 16 12 13 10 C10 8 9 6 9 4 Z"/></svg>
+            <span><b>House rule #1:</b> if I wouldn't say it out loud to a customer, I won't write it on your website.</span>
+          </div>
+          <div class="belief">
+            <svg viewBox="0 0 20 20" fill="none" stroke="#0e6b5c" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 L18 18"/></svg>
+            <span><b>House rule #2:</b> SEO is slow cooking. Anyone promising "page one in 7 days" is selling you instant noodles.</span>
+          </div>
+          <div class="belief">
+            <svg viewBox="0 0 20 20" fill="none" stroke="#e8a33d" stroke-width="2.2" stroke-linecap="round"><path d="M10 2 L12 8 L18 10 L12 12 L10 18 L8 12 L2 10 L8 8 Z"/></svg>
+            <span><b>House rule #3:</b> every draft gets read out loud before it leaves the kitchen. If it sounds stiff, it goes back in the pot.</span>
+          </div>
+        </div>
+        <p style="margin-top:1.4rem"><span class="signoff">— Arman, tukang masak ayat</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO ORDER ============ -->
+  <section class="sect" id="how" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="sect-head reveal">
+        <span class="course">— senang je —</span>
+        <h2>How to Order</h2>
+        <p>Same as your favourite kedai: no forms with 27 fields, no discovery-call funnels. Just this.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="num">1</div>
+          <h3>Tengok menu</h3>
+          <p>Browse the menu above. Screenshot the dishes you want — or just describe your problem in your own words.</p>
+          <span class="hand">"boss, nak website copy satu"</span>
+        </div>
+        <div class="step reveal">
+          <div class="num">2</div>
+          <h3>WhatsApp the kitchen</h3>
+          <p>Message or email me. I'll ask a few questions about your business — the real ones, not a 10-page brief.</p>
+          <span class="hand">reply from a human, usually same day</span>
+        </div>
+        <div class="step reveal">
+          <div class="num">3</div>
+          <h3>I masak</h3>
+          <p>You get a fixed quote &amp; timeline first — then I cook. First taste (draft) comes with two free rounds of "boleh tambah pedas sikit?"</p>
+          <span class="hand">revisions included, no hidden charge</span>
+        </div>
+        <div class="step reveal">
+          <div class="num">4</div>
+          <h3>Serve &amp; makan</h3>
+          <p>Final files delivered, ready to publish. I'll even help you put them on your site if you're not sure how.</p>
+          <span class="hand">lepas tu, tinggal tunggu customer datang</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="sect" id="reviews" style="padding-top:1.6rem">
+    <div class="wrap">
+      <div class="sect-head reveal">
+        <span class="course">— kata orang —</span>
+        <h2>From the Regulars</h2>
+      </div>
+      <div class="receipts">
+        <div class="receipt reveal">
+          <div class="r-head">kedaicopy · customer receipt · thank you, come again</div>
+          <blockquote>"I sent Arman my old website and said 'tolong, it sounds like a government form.' Two weeks later customers started saying our site felt friendly. Friendly! For an aircond company!"</blockquote>
+          <p class="r-who">Sharifah N.</p>
+          <p class="r-what">ordered: Website Copy Full Set</p>
+          <div class="r-stars" aria-label="5 stars">
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+          </div>
+        </div>
+        <div class="receipt reveal">
+          <div class="r-head">kedaicopy · customer receipt · thank you, come again</div>
+          <blockquote>"Six months of the monthly set and we finally show up when people search 'tuition centre near me'. He explained every step in plain BM+English. No jargon sorcery."</blockquote>
+          <p class="r-who">Mr. Devan</p>
+          <p class="r-what">ordered: The Regular's Tab (Set C)</p>
+          <div class="r-stars" aria-label="5 stars">
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+          </div>
+        </div>
+        <div class="receipt reveal">
+          <div class="r-head">kedaicopy · customer receipt · thank you, come again</div>
+          <blockquote>"Bought the sales page for our raya cookie pre-orders. Sold out in 9 days. My mum now thinks I'm a business genius. I just know a good cook."</blockquote>
+          <p class="r-who">Aina &amp; family</p>
+          <p class="r-what">ordered: Sales Page, extra pedas</p>
+          <div class="r-stars" aria-label="5 stars">
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+            <svg viewBox="0 0 20 20" fill="#e8a33d"><path d="M10 1 L12.4 7 L19 7.6 L14 12 L15.5 18.5 L10 15 L4.5 18.5 L6 12 L1 7.6 L7.6 7 Z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ORDER ============ -->
+  <section class="order-wrap" id="order">
+    <div class="wrap order-grid">
+      <div class="reveal">
+        <h2>Lapar for better words?<br><span class="hand">The kitchen is open.</span></h2>
+        <p>Tell me what you're trying to sell, who you're trying to reach, and what's not working. I'll reply with honest advice and a fixed quote — even if the honest advice is "you don't need me yet."</p>
+        <p style="font-family:'Caveat',cursive;font-size:1.4rem;margin-top:1.2rem;transform:rotate(-1deg)">— no bots answering, just me &amp; my kopi ☕</p>
+      </div>
+      <div class="order-card reveal">
+        <h3>Place your order</h3>
+        <p class="hand">pilih cara you selesa —</p>
+        <div class="ways">
+          <a class="way" href="https://wa.me/60000000000?text=Hi%20Arman!%20Nak%20order%20dari%20menu%20kedaicopy%20%F0%9F%8D%9C" target="_blank" rel="noopener">
+            <svg viewBox="0 0 30 30" fill="none" stroke="#0e6b5c" stroke-width="2.2" stroke-linecap="round">
+              <path d="M15 4 C21 4 26 8.5 26 14.5 C26 20.5 21 25 15 25 C13 25 11.4 24.6 10 23.8 L4.5 25.4 L6.2 20.2 C5.2 18.6 4 16.6 4 14.5 C4 8.5 9 4 15 4 Z"/>
+              <path d="M11 12 C11 16 14 19 18 19 L19.5 17 L17 15.5 L16 16.5 C14.5 16 13.5 15 13 13.5 L14 12.5 L12.8 10 Z" fill="#0e6b5c" stroke="none"/>
+            </svg>
+            <span>WhatsApp the kitchen<small>fastest — usually replied between kopi breaks</small></span>
+          </a>
+          <a class="way" href="mailto:hello@kedaicopy.com?subject=Order%20from%20the%20menu">
+            <svg viewBox="0 0 30 30" fill="none" stroke="#d9442a" stroke-width="2.2" stroke-linecap="round">
+              <rect x="4" y="7" width="22" height="16" rx="2"/>
+              <path d="M5 9 L15 17 L25 9"/>
+            </svg>
+            <span>hello@kedaicopy.com<small>for longer briefs &amp; attachments</small></span>
+          </a>
+        </div>
+        <p class="fineprint">Operating hours: whenever the kopi is hot. Orders confirmed with a 50% deposit, balance on serving. Off-menu requests sangat dialu-alukan.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-brand">kedai<i>copy</i>.com</p>
+    <p class="reg">Owned &amp; operated by KEDAI ARMAN (003708052-H) · Malaysia</p>
+    <p style="margin-top:.5rem">© <span id="yr">2026</span> Kedai Arman. All words cooked in-house.</p>
+    <span class="foot-hand">masak dengan sabar, hidang dengan bangga ✱</span>
+  </div>
+</footer>
+
+<script>
+  // reveal on scroll (rect-check keeps it working even when observers are throttled)
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  function checkReveals(){
+    revealEls.forEach(el=>{
+      if(el.classList.contains('in')) return;
+      const vh = innerHeight || document.documentElement.clientHeight || 900;
+      const r = el.getBoundingClientRect();
+      if(r.top < vh - 60 && r.bottom > 0) el.classList.add('in');
+    });
+  }
+  ['scroll','resize','load'].forEach(ev=>addEventListener(ev,checkReveals,{passive:true}));
+  checkReveals();
+  setInterval(checkReveals, 400);
+
+  // chop stamp thumps in shortly after load
+  window.addEventListener('load',()=>{
+    setTimeout(()=>document.getElementById('stamp')?.classList.add('stamped'),300);
+  });
+
+  // keep the year honest
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
